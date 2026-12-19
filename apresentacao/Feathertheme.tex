@@ -1,0 +1,621 @@
+%https://blog.dietbox.me/como-calcular-o-gasto-energetico/
+%https://blog.dietbox.me/voce-sabe-como-calcular-massa-muscular-dos-pacientes/
+%https://blog.shopfisio.com.br/como-calcular-o-gasto-calorico/
+\documentclass[10pt,xcolor=dvipsnames,aspectratio=169]{beamer}
+\usetheme[
+%%% option passed to the outer theme
+%    progressstyle=fixedCircCnt,   % fixedCircCnt, movingCircCnt (moving is deault)
+  ]{Feather}
+  
+% If you want to change the colors of the various elements in the theme, edit and uncomment the following lines
+
+% Change the bar colors:
+\setbeamercolor{Feather}{fg=NavyBlue!20,bg=NavyBlue}
+
+% Change the color of the structural elements:
+\setbeamercolor{structure}{fg=NavyBlue}
+
+% Change the frame title text color:
+\setbeamercolor{frametitle}{fg=black!5}
+
+% Change the normal text colors:
+\setbeamercolor{normal text}{fg=black!75,bg=gray!5}
+
+%% Change the block title colors
+\setbeamercolor{block title}{use=Feather,bg=Feather.fg, fg=black!90} 
+
+
+% Change the logo in the upper right circle:
+%\renewcommand{\logofile}{example-grid-100x100pt} 
+%% This is an image that comes with the LaTeX installation
+% Adjust scale of the logo w.r.t. the circle; default is 0.875
+% \renewcommand{\logoscale}{0.55}
+
+% Change the background image on the title and final page.
+% It stretches to fill the entire frame!
+% \renewcommand{\backgroundfile}{example-grid-100x100pt}
+
+%-------------------------------------------------------
+% INCLUDE PACKAGES
+%-------------------------------------------------------
+
+%\usepackage[utf8]{inputenc}
+%\usepackage[english]{babel}
+%\usepackage[T1]{fontenc}
+% \usepackage{helvet}
+
+%% Load different font packages to use different fonts
+%% e.g. using Linux Libertine, Linux Biolinum and Inconsolata
+% \usepackage{libertine}
+% \usepackage{zi4}
+
+%------------ สำหรับการใช้ฟ้อนท์ภาษาไทย -----------%
+\usepackage[no-math]{fontspec}
+\usepackage{xunicode}
+\usepackage{xltxtra}
+\usepackage{polyglossia}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=True,
+    linkcolor=,
+    filecolor=white,      
+    urlcolor=darkgray,
+}
+%\urlstyle{same}
+%\onehalfspacing
+%% e.g. using fonts Carlito and Caladea
+\usepackage{carlito}
+\usepackage{caladea}
+\usepackage{zi4}
+%\usepackage{eulervm} % causou problemas com o \hat
+\usepackage{subfigure}
+%\usepackage{url}
+\usepackage{mathabx}
+%\setdefaultlanguage{portuguese}
+\usepackage{multirow}
+\usepackage[portuguese, ruled]{algorithm2e}
+\usepackage{upquote}
+\usepackage{amsmath}
+\usepackage[short]{optidef}
+\bibliographystyle{plain}
+\definecolor{Branco}{rgb}{1,1,1}%{\color{Blue} \rule{.5\textwidth}{3pt} Foo Bar}
+
+%\setotherlanguage{thai} 
+%\defaultfontfeatures{Mapping=tex-text} % so that the quotation marks display correctly
+
+%\newfontfamily{\thaifont}[Scale=MatchLowercase,Mapping=tex-text,Script=Thai]{THSarabunNew_Bold.ttf}
+%\newfontfamily{\thaifont}[Mapping=tex-text,Script=Thai]{Noto Serif Thai}
+%\usepackage[Latin,Thai]{ucharclasses}
+%\setTransitionTo{Thai}{\thaifont}
+%\setTransitionFrom{Thai}{\normalfont}
+% % % % % % % % % % % % % % % % %
+% คำสั่งสำหรับตัดคำ
+%\XeTeXlinebreaklocale "th_TH"
+%\XeTeXlinebreakskip=0pt plus 1pt
+% % % % % % % % % % % % % %
+
+
+
+%% e.g. using Venturis ADF Serif and Sans
+%\usepackage{venturis}
+
+%-------------------------------------------------------
+% DEFFINING AND REDEFINING COMMANDS
+%-------------------------------------------------------
+
+% colored hyperlinks
+%\newcommand{\chref}[2]{
+%  \href{#1}{{\usebeamercolor[bg]{Feather}#2}}
+%}
+
+%-------------------------------------------------------
+% INFORMATION IN THE TITLE PAGE
+%-------------------------------------------------------
+\usepackage[language=brazil, style=numeric, sorting=none]{biblatex}
+\addbibresource{main.bib}
+\makeatletter
+
+\title[Problema da Dieta] % [] is optional - is placed on the bottom of the sidebar on every slide
+{ % is placed on the title page
+      \textbf{Problema da Dieta - Formulação e Otimização Tratando Macronutrientes e Micronutrientes} 
+}
+
+%\subtitle[]
+%{
+ %     \textbf{Método e Análise do Problema}
+%}
+
+\author[João Victor da Silva]
+    {\large João Victor da Silva \\[10pt]
+    \small Orientador: Prof. Dr. Lucas Garcia Pedroso}
+      %{\ttfamily lilqna.v@gmail.com}\\[1em]
+      %with v1.1 modifications by LianTze Lim (Overleaf)\\
+      %with Thai translation by B.Intiyot
+      
+
+%\institute[]
+%{%
+%   LACTEC
+%}
+
+\institute{
+	\vspace{2cm} 
+        \begin{figure}
+    		\centering
+    		\begin{subfigure}%[t]{0.5\textwidth}
+    			\centering
+    			\includegraphics[height=1.2in]{Feathergraphics/logo_cidamo.png}
+    		\end{subfigure}%
+    		\hspace{55mm}
+    		\vspace{-55mm}
+    		\begin{subfigure}%[t]{0.5\textwidth}
+    			\centering		    \includegraphics[height=0.76in]{Feathergraphics/logo_ufpr.png}
+    		\end{subfigure}
+    		%\vspace{-6mm}
+	    \end{figure}
+
+}
+\date{\large 09 de Agosto de 2024}
+
+%-------------------------------------------------------
+% THE BODY OF THE PRESENTATION
+%-------------------------------------------------------
+
+\begin{document}
+
+%-------------------------------------------------------
+% THE TITLEPAGE
+%-------------------------------------------------------
+
+% % this is the name of the PDF file for the background
+\begin{frame}[plain,noframenumbering] % the plain option removes the header from the title page, noframenumbering removes the numbering of this frame only
+  \titlepage % call the title page information from above
+
+\end{frame}
+
+%-------------------------------------------------------
+\begin{frame}{Tópicos}
+
+\tableofcontents
+
+\end{frame}
+%-------------------------------------------------------
+\section{Introdução}
+\begin{frame}{Introdução}
+
+    O problema da dieta é um dos clássicos da pesquisa operacional, se apresentando como um \textbf{problema linear simples}.
+    \pause
+    \begin{block}{Objetivo}
+        %\centering
+         Obter um modelo matemático que retorne uma dieta detalhada para consumo diário
+    \end{block}
+    \pause
+    \begin{itemize}
+        \item Considerando as necessidade individuais calóricas;
+        \item Respeite limites de macronutrientes e micronutrientes;
+        \item Selecionar os alimentos;
+        \begin{itemize}
+            \item Retorne a quantidade em gramas e/ou unidades.
+        \end{itemize}
+    \end{itemize}
+    
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{Conceitos de Nutrição}
+    As bases nutricionais para esse trabalho são:
+    \begin{itemize}
+        \item Gasto calórico;
+        \item Macronutrientes;
+        \item Micronutrientes.
+    \end{itemize}
+    Esses conceitos serão apresentados detalhadamente a seguir.
+\end{frame}
+%-------------------------------------------------------
+\subsection{Gasto Calórico}
+\begin{frame}{Gasto Calórico}
+    Primeiro conceito é de calorias baseado na visão de \textbf{gasto calórico total (GTC)} diário, sendo a combinação dos gastos calóricos:
+    
+    \begin{block}{Basal}
+        %\centering
+         Gasto energético ``constante" para manter o corpo vivo com suas funcionalidades básicas.
+    \end{block}
+
+    \begin{block}{Diário}
+        %\centering
+         Gasto energético variável das ações simples como levantar da cama, caminhar para o trabalho, etc.
+    \end{block}
+
+    \begin{block}{Atividade Física}
+        %\centering
+         Gasto energético variável controlável das atividades físicas como esportes.
+    \end{block}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{Gasto Calórico Total}
+\begin{minipage}[ht]{0.45\linewidth}
+    \begin{figure}
+        \centering
+        \includegraphics[scale=0.25]{Feathergraphics/Calorias_Diario.png}
+        \caption{Comparação entre os gastos calóricos.}
+        \label{fig:perdas}
+    \end{figure}
+\end{minipage}
+\hspace{2mm}
+\begin{minipage}[ht]{0.45\linewidth}
+    \begin{table}[]
+        \begin{tabular}{|l|c|}
+        \hline
+        Grau de Atividade & Valores para Correção \\ \hline
+        Sedentário        & 1 até 1,4             \\ \hline
+        Pouco Ativo       & 1,4 até 1,6           \\ \hline
+        Ativo             & 1,6 até 1,9           \\ \hline
+        Muito Ativo       & 1,9 até 2,5           \\ \hline
+        \end{tabular}
+        \caption{Valores de correção por grau de atividade.}
+    \end{table}
+    \pause
+    \begin{block}{Exemplo de Gasto Calórico Total}
+        GCT João [22 anos, 63 kg] (1,75) = 2744 \\
+        GCT João [24 anos, 85 kg] (1,75) = 3159 \\
+    \end{block}
+    
+\end{minipage}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{Taxa Metabólica Basal}
+    Que características são relevantes para aumentar o gasto calórico para se manter vivo por um dia inteiro, estando em repouso absoluto?
+    \pause
+    \begin{itemize}
+        \item Altura;
+        \item Peso;
+        \item Idade;
+        \item Sexo.
+    \end{itemize}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{Aproximações da Taxa Metabólica Basal}
+    \begin{table}[]
+        \begin{tabular}{|l|c|c|}
+        \hline
+        Nome             & João & Talia \\ \hline
+        Sexo             & M    & F     \\ \hline
+        Altura (cm)      & 163  & 162   \\ \hline
+        Peso (kg)        & 85   & 54    \\ \hline
+        Idade            & 24   & 22    \\ \hline
+        Gordura          & 27\% & 14\%  \\ \hline
+        Massa Magra (kg) & 60   & 43    \\ \hline
+        \end{tabular}
+        \caption{Exemplos para cálculos no modelo.}
+    \end{table}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{Aproximações da Taxa Metabólica Basal}
+    \begin{block}{Harris e Benedict}
+        %\centering
+         M(kg, cm, idade) = 13,8.kg + 5.cm - 6,8.idade + 66 \\
+         F(kg, cm, idade) = 9,6.kg + 1,9.cm - 4,7.idade + 665 
+    \end{block}
+    \pause
+    \begin{table}[]
+        \begin{tabular}{|l|r|r|}
+        \hline
+        Nome               & \multicolumn{1}{c|}{João}    & \multicolumn{1}{c|}{Talia} \\ \hline
+        Harris e Benedict  & 1616 (1744)                  & 1472                       \\ \hline
+        \end{tabular}
+    \end{table}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{Aproximações da Taxa Metabólica Basal}
+    \begin{block}{FAO e OMS}
+        \begin{table}[]
+        \begin{tabular}{|l|l|l|}
+        \hline
+        Idade            & Masculino             & Feminino            \\ \hline
+        10 a 18          & (17,686.kg) + 658,2 & (13,384.kg) + 692,6 \\ \hline
+        18 a 30          & (15,057.kg) + 692,2   & (14,818.kg) + 486,6 \\ \hline
+        30 a 60          & (11,472.kg) + 873,1   & (8,126.kg) + 845,6  \\ \hline
+        \textgreater{}60 & (11,711.kg) + 587,7   & (9,082.kg) + 658,5  \\ \hline
+        \end{tabular}
+        \end{table}
+    \end{block}
+    
+    \begin{block}{Mifflin e St. Jeor}
+        M(kg, cm, idade) = 10.kg + 6,25.cm - 5.idade + 5 \\
+        F(kg, cm, idade) = 10.kg + 6,25.cm - 5.idade - 161
+    \end{block}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{Aproximações da Taxa Metabólica Basal}
+    \begin{block}{Cunningham}
+       C(Mm) = 22.(Mm) + 500 
+    \end{block}
+    
+    \begin{block}{Tinsley}
+        T(Mm) = 25,9.(Mm) + 284
+    \end{block}
+    
+    \begin{block}{Tinsley (Peso)}
+        T(kg) = 24,8.kg + 284
+    \end{block}
+\end{frame}
+
+%-------------------------------------------------------
+\begin{frame}{Aproximações da Taxa Metabólica Basal}
+    \begin{table}[]
+        \begin{tabular}{|l|r|r|}
+        \hline
+        Nome               & \multicolumn{1}{c|}{João} & \multicolumn{1}{c|}{Talia} \\ \hline
+        Harris e Benedict  & 1875                      & 1472                       \\ \hline
+        FAO e OMS          & 1972                      & 1505                       \\ \hline
+        Mifflin e St. Jeor & 1735                      & 1447                       \\ \hline
+        Cunningham         & 1750                      & 1450                       \\ \hline
+        Tinsley Mm         & 1755                      & 1403                       \\ \hline
+        Tinsley peso       & 2118                      & 1349                       \\ \hline
+        Média              & 1867                      & 1438                       \\ \hline
+        \end{tabular}
+        \caption{Valores de aproximação para a TMB.}
+    \end{table}
+\end{frame}
+%-------------------------------------------------------
+\section{Composição dos Alimentos}
+\begin{frame}{Composição dos Alimentos}
+    \begin{block}{Tabela Brasileira de Composição de Alimentos (TACO)}
+        Conjunto de tabelas que mostra a composição de alimentos por 100 gramas de parte comestível
+    \end{block}
+    Possui as seguintes informações:
+    \begin{itemize}
+        \item Macronutrientes
+        \begin{itemize}
+            \item Centesimal (umidade, proteínas, carboidratos, gorduras, fibras e cinzas);
+        \end{itemize}
+        \item Micronutrientes
+        \begin{itemize}
+            \item Minerais;
+            \item Vitaminas;
+            \item Colesterol;
+            \item Ácidos Graxos;
+            \item Aminoácidos;
+            \item etc. (17 total)
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{TACO}
+    \begin{figure}
+        \centering
+        \includegraphics[scale=0.37]{Feathergraphics/taco.PNG}
+        \caption{Exemplo da tabela no formato original (PDF).}
+    \end{figure}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{TACO Excel}
+    \begin{figure}
+        \centering
+        \includegraphics[scale=0.32]{Feathergraphics/taco_excel.PNG}
+        \caption{TACO passada para excel via Power Query.}
+    \end{figure}
+\end{frame}
+%-------------------------------------------------------
+\subsection{Macronutrientes}
+\begin{frame}{Macronutrientes}
+    \begin{table}[]
+    \begin{tabular}{cccc|c|c|}
+    \cline{1-3} \cline{5-6}
+    \multicolumn{1}{|c|}{Macro}        & \multicolumn{1}{c|}{Função}     & \multicolumn{1}{c|}{Kcal por grama} &  & Arroz Branco Cozido (100g) & kcal       \\ \cline{1-3} \cline{5-6} 
+    \multicolumn{1}{|c|}{Carboidratos} & \multicolumn{1}{c|}{Energético} & \multicolumn{1}{c|}{4}          &  & 28.1g               & 112.4      \\ \cline{1-3} \cline{5-6} 
+    \multicolumn{1}{|c|}{Proteínas}    & \multicolumn{1}{c|}{Construtor} & \multicolumn{1}{c|}{4}          &  & 2.5g                & 10         \\ \cline{1-3} \cline{5-6} 
+    \multicolumn{1}{|c|}{Lipídeos}     & \multicolumn{1}{c|}{Reserva} & \multicolumn{1}{c|}{9}          &  & 0.2g                & 1.8        \\ \cline{1-3} \cline{5-6} 
+                                       &                                 &                                 &  & 30.8g               & 124.2 kcal \\ \cline{5-6} 
+    \end{tabular}
+    \caption{Macronutrientes e suas funcionalidades.}
+    \end{table}
+    \pause
+    \begin{block}{Caloria por Alimento}
+        \begin{equation*}
+            \text{calorias}(\text{alimento}_g) = 4\cdot(\text{proteína}_g + \text{carboidrato}_g) + 9\cdot \text{lipídeo}_g
+        \end{equation*}
+    \end{block}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{Limitação dos Macronutrientes}
+    \begin{block}{Quantidade de Proteínas Necessárias (g)}
+       $$Prot \in [1.2\cdot Peso(kg), 2.4 \cdot Peso(kg)]$$
+    \end{block}
+     
+    Exemplo de 63kg, 
+    $$1.2\cdot 63kg = 75.6 g \approx 302 kcal$$\\
+    $$2.4\cdot 63kg = 151.2 g \approx 605 kcal$$
+    \textbf{Pelo menos} 76g e \textbf{Não mais do que} 151g de proteínas durante um dia.
+    \pause
+    \begin{block}{Quantidade de Lipídeos Necessárias (g)}
+       $$Lip \leq 2 \cdot Peso(kg)$$
+    \end{block}
+    Exemplo, 
+    $$2\cdot 63kg = 126 g = 1134 kcal$$
+    \\
+    \textbf{Mais do que} 126g de lipídeos durante um dia pode causar problemas intestinais.\\
+\end{frame}
+%-------------------------------------------------------
+\subsection{Pré Seleção dos Alimentos}
+\begin{frame}{Pré Seleção dos Alimentos}
+    \begin{figure}
+        \centering
+        \includegraphics[scale=0.4]{Feathergraphics/pre_selecao_alimentos.png}
+        \caption{Exemplo de pré seleção dos alimentos.}
+    \end{figure}
+    OBS: Linhas em azul são alimentos inteiros.
+\end{frame}
+%-------------------------------------------------------
+\section{Problema Original da Dieta}
+\begin{frame}{Problema Original da Dieta}
+    O Problema original da dieta é um clássico \textbf{problema de otimização linear}. 
+    \vspace{4mm}
+    \begin{itemize}
+        \item Objetivo de minimizar custos;
+        \item Respeitando algumas restrições nutricionais simples.
+    \end{itemize}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{Problema Original da Dieta}
+    \begin{mini!}|s|
+        {x_i}{\sum_i^N c_i \cdot x_i}
+        {}{}
+        \addConstraint{ \sum_i^N (a_{i,j} \cdot x_i) \geq b_j \quad \forall j \in \{1,...,M\}}
+        \addConstraint{x_i \geq 0 \quad \forall i \in \{1,...,N\}}
+    \end{mini!}
+    \pause
+    \begin{table}[h]
+    \begin{tabular}{lll}
+    \hline
+    $N \in \N$ & \hspace{1cm} & Quantidade total de alimentos. \\
+    $M \in \N$ & \hspace{1cm} & Quantidade total de nutrientes considerados. \\
+    $c_i \in \R$ & \hspace{1cm} & Custo do alimento. \\
+    $x_i \in \R$ & \hspace{1cm} & Quantidade em gramas de alimento que vai ser consumido. \\
+    $b_j \in \R$ & \hspace{1cm} & Restrição alimentar para o nutriente $j$. \\
+    $a_{ij} \in \R$ & \hspace{1cm} & Porcentagem de nutriente $j$ no alimento. \\
+    \end{tabular}
+    \end{table}
+\end{frame}
+%-------------------------------------------------------
+\section{Formulação Propostas}
+\begin{frame}{Alterações Propostas}
+    Algumas alterações foram sugeridas ao problema original, são elas:
+    \begin{itemize}
+        \item Adição da restrição calórica;
+        \item Adição de restrições para macronutrientes;
+        \item Respeitar \textcolor{purple}{limites dos micronutrientes};
+        \begin{itemize}
+            \item Adição de uma penalidade por micronutriente;
+        \end{itemize}
+        \item Binário para escolher alimentos.
+    \end{itemize}
+\end{frame}
+%-------------------------------------------------------
+
+%-------------------------------------------------------
+\subsection{Resultados}
+\begin{frame}{Resultado}
+    \begin{figure}
+        \centering
+        \includegraphics[scale=0.55]{Feathergraphics/resultado_modelo.png}
+        \caption{Resultado do modelo apresentado.}
+    \end{figure}
+\end{frame}
+
+
+%-------------------------------------------------------
+
+   \begin{frame}%[allowframebreaks]
+        \frametitle{Referências}
+        \begin{itemize}
+            \item Blog Dietbox; https://blog.shopfisio.com.br/como-calcular-o-gasto-calorico/
+            \item Blog Dietbox; https://blog.dietbox.me/como-calcular-o-gasto-energetico/
+            \item Blog Dietbox; https://blog.dietbox.me/voce-sabe-como-calcular-massa-muscular-dos-pacientes/
+            \item Ironberg Podcast; https://www.youtube.com/channel/UCPX0gLduKAfgr-HJENa7CFw
+        \end{itemize}
+        %\nocite{HASTIE:2001}
+        %\nocite{ROKACH:2015}
+        %\nocite{HASTIE:2014}
+        %\nocite{GCAI-2018:Historical_Gradient_Boosting_Machine}
+        %\nocite{géron2019hands}
+        %\textcolor{Branco}{\cite{HASTIE:2014}}
+        %\textcolor{Branco}{\cite{HASTIE:2001}}
+        %\textcolor{Branco}{\cite{ROKACH:2015}}
+        \printbibliography
+    \end{frame}
+%\frame{\titlepage}
+%-------------------------------------------------------
+\begin{frame}
+    \vspace{1cm}
+    \huge \centering OBRIGADO!
+\end{frame}
+    \include{capitulos/anexos}
+\end{document}
+%-------------------------------------------------------
+\begin{frame}{Gasto Calórico}
+    \begin{block}{Taxa Metabólica Basal (TMB)}
+        %\centering
+         Quantidade de calorias que seu corpo precisa para se manter vivo por um dia inteiro, estando em repouso absoluto
+    \end{block}
+    \pause
+    \vspace{5mm}
+    Que características são relevantes para aumentar o gasto calórico?
+    \pause
+    \begin{itemize}
+        \item Altura;
+        \item Peso;
+        \item Idade;
+        \item Sexo.
+    \end{itemize}
+\end{frame}
+%-------------------------------------------------------
+%\subsection{Taxa Metabólica Basal}
+\begin{frame}{Aproximando o Gasto Basal}
+    \begin{table}[]
+        \begin{tabular}{|l|c|c|}
+        \hline
+        Nome        & João & Talia \\ \hline
+        Sexo        & M    & F     \\ \hline
+        Altura (cm) & 163  & 162   \\ \hline
+        Peso (kg)   & 63   & 54    \\ \hline
+        Idade       & 21   & 22    \\ \hline
+        \end{tabular}
+        \caption{Exemplos para cálculos no modelo.}
+    \end{table}
+    \pause
+    \begin{block}{Harris e Benedict}
+        %\centering
+         M(kg, cm, idade) = 13,8.kg + 5.cm - 6,8.idade + 66 \\
+         F(kg, cm, idade) = 9,6.kg + 1,9.cm - 4,7.idade + 665 
+    \end{block}
+    \pause
+    \begin{table}[]
+        \begin{tabular}{|l|r|r|}
+        \hline
+        Nome               & \multicolumn{1}{c|}{João} & \multicolumn{1}{c|}{Talia} \\ \hline
+        Harris e Benedict  & 1616                      & 1472                       \\ \hline
+        \end{tabular}
+    \end{table}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{Aproximando o Gasto Basal}
+    \begin{block}{FAO e OMS}
+        \begin{table}[]
+        \begin{tabular}{|l|l|l|}
+        \hline
+        Idade            & Masculino             & Feminino            \\ \hline
+        10 a 18          & (17,686.kg) + 658,2 & (13,384.kg) + 692,6 \\ \hline
+        18 a 30          & (15,057.kg) + 692,2   & (14,818.kg) + 486,6 \\ \hline
+        30 a 60          & (11,472.kg) + 873,1   & (8,126.kg) + 845,6  \\ \hline
+        \textgreater{}60 & (11,711.kg) + 587,7   & (9,082.kg) + 658,5  \\ \hline
+        \end{tabular}
+        \end{table}
+    \end{block}
+    
+    \begin{block}{Mifflin e St. Jeor}
+        M(kg, cm, idade) = 10.kg + 6,25.cm - 5.idade + 5 \\
+        F(kg, cm, idade) = 10.kg + 6,25.cm - 5.idade - 161
+    \end{block}
+\end{frame}
+%-------------------------------------------------------
+\begin{frame}{Aproximando o Gasto Basal}
+    \begin{block}{Cunningham}
+       C(Mm) = 22.(Mm) + 500 
+    \end{block}
+    
+    \begin{block}{Tinsley}
+        T(Mm) = 25,9.(Mm) + 284
+    \end{block}
+    
+    \begin{block}{Tinsley (Peso)}
+        T(kg) = 24,8.kg + 284
+    \end{block}
+\end{frame}
+%-------------------------------------------------------
+{\1
+\begin{frame}[plain,noframenumbering]
+
+
+\finalpage{\Huge{OBRIGADA!}}
+\end{frame}}
+\end{document}
